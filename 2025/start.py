@@ -3,8 +3,10 @@ import os
 from os import path
 import requests
 from dotenv import load_dotenv
+from truststore import inject_into_ssl
 
 load_dotenv()
+inject_into_ssl()
 
 def day(d):
     return f"day{d:02}"
@@ -46,7 +48,7 @@ def fetch_inputs():
         url = f"https://adventofcode.com/2025/day/{i}/input"
         input_url = url + ""
 
-        resp = requests.get(input_url, cookies={"session": os.getenv("GITHUB_TOKEN")})
+        resp = requests.get(input_url, cookies={"session": os.getenv("AOC_SESSION")})
         if resp.status_code != 200:
             print(f"error getting problem input for day {i}: {resp.text}")
             continue
