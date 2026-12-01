@@ -16,7 +16,7 @@ def start():
     if today.month != 12:
         return
     d = today.day
-    if not path.exists(day(d-1)) or path.exists(day(d)):
+    if (d > 1 and not path.exists(day(d-1))) or path.exists(day(d)):
         d = int(input(f"enter a day: "))
     if path.exists(day(d)):
         print(f"day {d} exists already")
