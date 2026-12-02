@@ -1,3 +1,4 @@
+from collections import namedtuple
 from functools import reduce
 
 test_input_1 = "obbvb"
@@ -8,18 +9,16 @@ landmarks = {c: i for i, c in enumerate("roygbv")}
 def parse_input(s):
     return s.strip()
 
+State = namedtuple("State", "d pos")
+
 def dist(pos, nxt_pos):
-    if nxt_pos > pos:
-        return nxt_pos - pos
-    return nxt_pos + (6 - pos)
+    return len(landmarks) if pos == nxt_pos else (nxt_pos - pos) % len(landmarks)
 
 def move(prev, nxt):
-    nxt_pos = landmarks[nxt]
-    pos, d = prev
-    return (nxt_pos, d + dist(pos, nxt_pos))
+    return State(pos=landmarks[nxt], d=prev.d + dist(prev.pos, landmarks[nxt]))
 
 def run_part1(i):
-    print(reduce(move, i, (0, 0))[1])
+    print(reduce(move, i, State(0, 0)).d)
 
 def run_part2(i):
     run_part1(sorted(i, key=lambda x: -dist(0, landmarks[x])))
