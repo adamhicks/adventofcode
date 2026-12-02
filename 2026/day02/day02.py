@@ -19,8 +19,7 @@ def move(prev, nxt):
     return (nxt_pos, d + dist(pos, nxt_pos))
 
 def run_part1(i):
-    p = reduce(move, i, (0, 0))
-    print(p)
+    print(reduce(move, i, (0, 0))[1])
 
 def run_part2(i):
     run_part1(sorted(i, key=lambda x: -dist(0, landmarks[x])))
