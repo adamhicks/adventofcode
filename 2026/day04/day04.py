@@ -16,7 +16,7 @@ def chunk(i, n):
     return zip_longest(*its, fillvalue="?")
 
 def can_match(seqs):
-    for col in list(zip(*seqs)):
+    for col in zip(*seqs):
         c = None
         for v in col:
             if v == "?":
